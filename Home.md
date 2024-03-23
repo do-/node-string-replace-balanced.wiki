@@ -1,11 +1,8 @@
-`string-replace-balanced` is a CommonJS module exporting one function: `replaceBalanced`.
+`string-replace-balanced` is a CommonJS module exporting one class that encapsulates
+* a pair of `start` / `end` tokens,
+* a `transform` function
 
-Given 
-* an input string, 
-* a pair of `start` / `end` tokens and 
-* a `transform` function, 
-
-this function returns the original text with each `${start}${_}${end}` fragment replaced with the `transform(_)` value.
+and contains a method to replace each `${start}${_}${end}` fragment in a given string with the `transform(_)` value.
 
 # Installation
 ```sh
