@@ -2,7 +2,7 @@
 * a pair of `start` / `end` tokens,
 * a `transform` function
 
-and contains a method to replace each `${start}${_}${end}` fragment in a given string with the `transform(_)` value.
+and contains a method to replace each `${start}${_}${end}` fragment in a given string with the `this.transform(_)` value.
 
 # Installation
 ```sh
