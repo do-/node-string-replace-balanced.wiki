@@ -18,3 +18,6 @@ console.log (replaceBalanced ('<*~one*> and <*~two*> makes 3.'), {
 // result: '1 and 2 makes 3.'
 
 ```
+#Limitations
+* no character escaping is supported;
+* nesting tags is not allowed.
