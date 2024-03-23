@@ -55,6 +55,13 @@ console.log (processor.process (template))
 The constructor takes a bag of options and copies its `start`, `end` and `transform` properties into 'this' instance. Neither option is mandatory, the argument may me omitted at all.
 
 ## Properties
+|Name | Type | Description
+|-|-|-
+|`start` | `String` | The opening bracket of tags to replace
+|`end` | `String` | The closing bracket of tags to replace
+
+**NOTE**: It's the caller' responsibility to set `start` and `end` as non empty strings, an infinite loop may occur otherwise.
+
 ## Methods
 
 # Notes
