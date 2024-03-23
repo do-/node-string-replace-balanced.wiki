@@ -63,6 +63,11 @@ The constructor takes a bag of options and copies its `start`, `end` and `transf
 **NOTE**: It's the caller' responsibility to set `start` and `end` as non empty strings, an infinite loop may occur otherwise.
 
 ## Methods
+### `transform`
+This method, not implemented by default (but settable at instantiation via the bag of options) is called for each `${start}${_}${end}` fragment with the `_` value and must return the replacement string.
+
+### `process`
+This method does the man job: takes a string and returns its copy with all `${start}${_}${end}` fragments replaced.
 
 # Notes
 The same functionality is available via the standard [String.prototype.replaceAll()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll) method, but only with [regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/RegExp) which cause a certain performance overhead, avoidable by using `string-replace-balanced` instead.
