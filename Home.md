@@ -25,7 +25,18 @@ const processor = new TagProcessor ({
   transform : name => val [name]
 })
 
-// (2) subclass
+// (2.1) subclass, setting properties via constructor
+
+const processor = new (class extends TagProcessor {
+  constructor () {
+    super ()
+    this.start = '<*~'
+    this.end   =  '*>'
+  }
+  transform (_) {return val [_]}
+})
+
+// (2.2) subclass, implementing getters
 
 const processor = new (class extends TagProcessor {
   get start  () {return '<*~'}
