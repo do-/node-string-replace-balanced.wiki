@@ -32,7 +32,7 @@ console.log (replaceBalanced (template, options))
 # Notes
 The same functionality is available via the standard [String.prototype.replaceAll()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll) method, but only with [regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/RegExp) which cause a certain performance overhead, avoidable by using `string-replace-balanced` instead.
 
-The original purpose of this module is to scan HTML for pictures given as data URLs (`"data:image ... "`), store them separately and override the corresponding links.
+The original purpose of this module is to scan HTML for pictures given as [Data URLs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs) (`"data:image ... "`), store them separately and override the corresponding links.
 
 # Limitations
 * no character escaping is supported;
