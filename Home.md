@@ -14,18 +14,27 @@ npm install string-replace-balanced
 
 # Usage
 ```js
-const {replaceBalanced} = require ('string-replace-balanced')
+const TokenReplacer = require ('string-replace-balanced')
 
 const 
   template = '<*~one*> and <*~two*> makes 3.',
   val = {one: 1, two: 2},
-  options = {
-    start     : '<*~',
-    end       :  '*>',
-    transform : name => val [name]
-  }
 
-console.log (replaceBalanced (template, options))
+const rpl = new TokenReplacer ({
+  start     : '<*~',
+  end       :  '*>',
+  transform : name => val [name]
+})
+
+// or 
+
+const rpl = new (class extends TokenReplacer {
+  get start  () {return '<*~'}
+  get end    () {return '*>'}
+  transform (_) {return val [_]}
+})
+
+console.log (rpl.process (template))
 
 // result: '1 and 2 makes 3.'
 ```
