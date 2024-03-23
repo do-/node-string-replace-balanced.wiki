@@ -11,7 +11,7 @@ npm install string-replace-balanced
 
 # Usage
 ```js
-const TokenReplacer = require ('string-replace-balanced')
+const TagProcessor = require ('string-replace-balanced')
 
 const 
   template = '<*~one*> and <*~two*> makes 3.',
@@ -19,7 +19,7 @@ const
 
 // (1) bag of options
 
-const rpl = new TokenReplacer ({
+const processor = new TagProcessor ({
   start     : '<*~',
   end       :  '*>',
   transform : name => val [name]
@@ -27,13 +27,15 @@ const rpl = new TokenReplacer ({
 
 // (2) subclass
 
-const rpl = new (class extends TokenReplacer {
+const processor = new (class extends TagProcessor {
   get start  () {return '<*~'}
   get end    () {return '*>'}
   transform (_) {return val [_]}
 })
 
-console.log (rpl.process (template))
+// ...anyway,
+
+console.log (processor.process (template))
 
 // result: '1 and 2 makes 3.'
 ```
