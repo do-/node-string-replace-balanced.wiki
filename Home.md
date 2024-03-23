@@ -13,16 +13,18 @@ npm install string-replace-balanced
 ```js
 const {replaceBalanced} = require ('string-replace-balanced')
 
-const val = {one: 1, two: 2}
-
-console.log (replaceBalanced (
-  '<*~one*> and <*~two*> makes 3.',
-  {
+const 
+  template = '<*~one*> and <*~two*> makes 3.',
+  val = {one: 1, two: 2},
+  options = {
     start     : '<*~',
     end       :  '*>',
     transform : name => val [name]
   }
-) // result: '1 and 2 makes 3.'
+
+console.log (replaceBalanced (template, options))
+
+// result: '1 and 2 makes 3.'
 
 ```
 # Limitations
