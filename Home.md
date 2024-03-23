@@ -17,13 +17,15 @@ const
   template = '<*~one*> and <*~two*> makes 3.',
   val = {one: 1, two: 2},
 
+// (1) bag of options
+
 const rpl = new TokenReplacer ({
   start     : '<*~',
   end       :  '*>',
   transform : name => val [name]
 })
 
-// or 
+// (2) subclass
 
 const rpl = new (class extends TokenReplacer {
   get start  () {return '<*~'}
