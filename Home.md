@@ -50,6 +50,13 @@ console.log (processor.process (template))
 
 // result: '1 and 2 makes 3.'
 ```
+# API
+## Constructor
+The constructor takes a bag of options and copies its `start`, `end` and `transform` properties into 'this' instance. Neither option is mandatory, the argument may me omitted at all.
+
+## Properties
+## Methods
+
 # Notes
 The same functionality is available via the standard [String.prototype.replaceAll()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll) method, but only with [regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/RegExp) which cause a certain performance overhead, avoidable by using `string-replace-balanced` instead.
 
