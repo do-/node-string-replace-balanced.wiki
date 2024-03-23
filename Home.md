@@ -35,5 +35,8 @@ The same functionality is available via the standard [String.prototype.replaceAl
 The original purpose of this module is to scan HTML for pictures given as [Data URLs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs) (`"data:image ... "`), store them separately and override the corresponding links.
 
 # Limitations
-* no character escaping is supported;
-* nesting tags is not allowed.
+No character escaping is supported: `start` and `end` are always considered tag delimiters and cannot be isolated with `/*...*/`, `<<[!CDATA ...]>>` nor whatever alike.
+
+Nested tags are not allowed: each `start` is closed with the nearest `end`.
+
+The balance is not enforced. For example, multiple `end` tokens may occur in a row — they will be copied into the result without reporting an error.
