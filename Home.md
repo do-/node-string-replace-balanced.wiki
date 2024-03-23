@@ -37,6 +37,6 @@ The original purpose of this module is to scan HTML for pictures given as [Data 
 # Limitations
 No character escaping is supported: `start` and `end` are always considered tag delimiters and cannot be isolated with `/*...*/`, `<<[!CDATA ...]>>` nor whatever alike.
 
-Nested tags are not allowed: each `start` is closed with the nearest `end`.
+Nested tags are not allowed: each `start` must be closed with the nearest `end`.
 
-The balance is not enforced. For example, multiple `end` tokens may occur in a row — they will be copied into the result without reporting an error.
+The balance is not enforced though. For example, multiple `end` tokens may occur in a row — they will be copied into the result as is without reporting an error.
